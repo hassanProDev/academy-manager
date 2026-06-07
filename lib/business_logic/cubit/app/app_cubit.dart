@@ -3,18 +3,22 @@ import 'dart:convert';
 import 'package:academy_manager/core/app_data.dart';
 import 'package:academy_manager/core/app_string.dart';
 import 'package:academy_manager/core/errors_message.dart';
+import 'package:academy_manager/core/named_routes.dart';
 import 'package:academy_manager/core/success_message.dart';
+import 'package:academy_manager/data/models/app_sec_model.dart';
 import 'package:academy_manager/data/models/course_model.dart';
 import 'package:academy_manager/data/models/group_model.dart';
 import 'package:academy_manager/data/models/instructor_model.dart';
 import 'package:academy_manager/data/models/student_model.dart';
 import 'package:academy_manager/data/models/task_model.dart';
+import 'package:academy_manager/data/remote/app_sec_firebase.dart';
 import 'package:academy_manager/data/remote/student_firebase.dart';
 import 'package:academy_manager/data/remote/task_firebase.dart';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+
 // import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
 
@@ -32,6 +36,7 @@ class AppCubit extends Cubit<AppState> {
   bool paid = false;
   StudentFirebase studentFirebase = StudentFirebase();
   TaskFirebase taskFirebase = TaskFirebase();
+  AppSecFirebase appSecFirebase=AppSecFirebase();
 
   selectedTask(TaskModel taskModel) {
     this.taskModel = taskModel;
@@ -86,8 +91,10 @@ class AppCubit extends Cubit<AppState> {
         delayMillis: 2000,
         cameraFace: CameraFace.back,
       );
-      if(barcodeScanRes==null || barcodeScanRes=='-1')return;
-      studentModel = await studentFirebase.getStudent(id: jsonDecode(barcodeScanRes)[AppString.idKey]);
+      if (barcodeScanRes == null || barcodeScanRes == '-1') return;
+      studentModel = await studentFirebase.getStudent(
+        id: jsonDecode(barcodeScanRes)[AppString.idKey],
+      );
       // studentModel = await studentFirebase.getStudent(id: "k961koTY2znPUtJeod7y");
       if (studentModel != null) {
         emit(StudentPayQrSuccess(SuccessMessage.getStudentSuccess));
@@ -101,7 +108,7 @@ class AppCubit extends Cubit<AppState> {
     }
   }
 
-  Future<void> fetchRoute(BuildContext context,String route)async{
+  Future<void> fetchRoute(BuildContext context, String route) async {
     String? barcodeScanRes;
     barcodeScanRes = await SimpleBarcodeScanner.scanBarcode(
       context,
@@ -114,20 +121,24 @@ class AppCubit extends Cubit<AppState> {
       delayMillis: 2000,
       cameraFace: CameraFace.back,
     );
-    if(barcodeScanRes==null || barcodeScanRes=='-1')return;
-    String id=jsonDecode(barcodeScanRes)[AppString.idKey];
-    switch(route+jsonDecode(barcodeScanRes)[AppString.type]){
+    if (barcodeScanRes == null || barcodeScanRes == '-1') return;
+    String id = jsonDecode(barcodeScanRes)[AppString.idKey];
+    switch (route + jsonDecode(barcodeScanRes)[AppString.type]) {
       case "updateStudent":
-       return updateStudentQR(id);
+        return updateStudentQR(id);
       case "updateTask":
         return updateTaskQr(id);
       case "${AppString.confirm}Task":
         return taskQR(id);
+      case "deleteTask":
+        return deleteTask(id);
+      case "deleteStudent":
+        return deleteStudent(id);
       default:
         return;
     }
-
   }
+
   Future<void> studentAttendanceQR(BuildContext context) async {
     String? barcodeScanRes;
     studentModel = null;
@@ -144,8 +155,10 @@ class AppCubit extends Cubit<AppState> {
         delayMillis: 2000,
         cameraFace: CameraFace.back,
       );
-      if(barcodeScanRes==null || barcodeScanRes=='-1')return;
-      studentModel = await studentFirebase.getStudent(id:jsonDecode(barcodeScanRes)[AppString.idKey] );
+      if (barcodeScanRes == null || barcodeScanRes == '-1') return;
+      studentModel = await studentFirebase.getStudent(
+        id: jsonDecode(barcodeScanRes)[AppString.idKey],
+      );
       // studentModel = await studentFirebase.getStudent(id: "k961koTY2znPUtJeod7y");
       if (studentModel != null) {
         emit(StudentAttendanceQrSuccess(SuccessMessage.getStudentSuccess));
@@ -174,8 +187,10 @@ class AppCubit extends Cubit<AppState> {
         delayMillis: 2000,
         cameraFace: CameraFace.back,
       );
-      if(barcodeScanRes==null || barcodeScanRes=='-1')return;
-      studentModel = await studentFirebase.getStudent(id: jsonDecode(barcodeScanRes)[AppString.idKey]);
+      if (barcodeScanRes == null || barcodeScanRes == '-1') return;
+      studentModel = await studentFirebase.getStudent(
+        id: jsonDecode(barcodeScanRes)[AppString.idKey],
+      );
       // studentModel = await studentFirebase.getStudent(id: "k961koTY2znPUtJeod7y");
       if (studentModel != null) {
         emit(StudentTaskQrSuccess(SuccessMessage.getStudentSuccess));
@@ -226,7 +241,6 @@ class AppCubit extends Cubit<AppState> {
   Future<void> updateTaskQr(String id) async {
     taskModel = null;
     try {
-
       taskModel = await taskFirebase.getTask(id: id);
       // studentModel = await studentFirebase.getStudent(id: "k961koTY2znPUtJeod7y");
       if (taskModel != null) {
@@ -244,10 +258,12 @@ class AppCubit extends Cubit<AppState> {
   Future<void> studentPay({required String id, required double paid}) async {
     emit(StudentPayLoading());
     try {
-      await studentFirebase.updateStudent(studentJson: {
-        AppString.idKey: id,
-        AppString.paid: paid + studentModel!.paid
-      });
+      await studentFirebase.updateStudent(
+        studentJson: {
+          AppString.idKey: id,
+          AppString.paid: paid + studentModel!.paid,
+        },
+      );
       emit(StudentPaySuccess(SuccessMessage.paySuccess));
     } catch (e) {
       emit(StudentPayFailure(ErrorMessage.payFailure));
@@ -259,25 +275,29 @@ class AppCubit extends Cubit<AppState> {
     for (var element in studentModel!.attendanceData) {
       studentAttendanceData.add(element.toJson());
     }
-    studentAttendanceData.add(AttendanceStudentModel(
-            registrationDate: DateTime.now(),
-            session: 5,
-            signtureName: FirebaseAuth.instance.currentUser!.displayName!,
-            signtureId: FirebaseAuth.instance.currentUser!.uid,
-            day: listOfDays[DateTime.now().weekday - 1])
-        .toJson());
+    studentAttendanceData.add(
+      AttendanceStudentModel(
+        registrationDate: DateTime.now(),
+        session: 5,
+        signtureName: FirebaseAuth.instance.currentUser!.displayName!,
+        signtureId: FirebaseAuth.instance.currentUser!.uid,
+        day: listOfDays[DateTime.now().weekday - 1],
+      ).toJson(),
+    );
   }
 
   Future<void> studentAttendance() async {
     emit(StudentAttendanceLoading());
     try {
       addStudentAttendance();
-      await studentFirebase.updateStudent(studentJson: {
-        AppString.idKey: studentModel!.id,
-        AppString.attendanceCountKey: 1 + studentModel!.attendanceCount,
-        AppString.lastAttendanceDate: DateTime.now(),
-        AppString.attendanceDataKey: jsonEncode(studentAttendanceData),
-      });
+      await studentFirebase.updateStudent(
+        studentJson: {
+          AppString.idKey: studentModel!.id,
+          AppString.attendanceCountKey: 1 + studentModel!.attendanceCount,
+          AppString.lastAttendanceDate: DateTime.now(),
+          AppString.attendanceDataKey: jsonEncode(studentAttendanceData),
+        },
+      );
       emit(StudentAttendanceSuccess(SuccessMessage.attendanceSuccess));
     } catch (e) {
       emit(StudentAttendanceFailure(ErrorMessage.attendanceFailure));
@@ -287,16 +307,39 @@ class AppCubit extends Cubit<AppState> {
   Future<void> studentTaskRecord() async {
     emit(StudentTaskRecordLoading());
     try {
-      await studentFirebase.updateStudent(studentJson: {
-        AppString.idKey: studentModel!.id,
-        AppString.confirmedTask: studentModel!.confirmedTasks == ""
-            ? taskModel!.id
-            : "${studentModel!.confirmedTasks},${taskModel!.id}",
-        AppString.tasks: studentModel!.tasks + 1
-      });
+      await studentFirebase.updateStudent(
+        studentJson: {
+          AppString.idKey: studentModel!.id,
+          AppString.confirmedTask: studentModel!.confirmedTasks == ""
+              ? taskModel!.id
+              : "${studentModel!.confirmedTasks},${taskModel!.id}",
+          AppString.tasks: studentModel!.tasks + 1,
+        },
+      );
       emit(StudentAttendanceSuccess(SuccessMessage.paySuccess));
     } catch (e) {
       emit(StudentAttendanceFailure(ErrorMessage.payFailure));
     }
+  }
+
+  Future<void> deleteTask(String id) async {
+    taskFirebase.taskRef.doc(id).delete();
+  }
+
+  Future<void> deleteStudent(String id) async {
+    studentFirebase.studentRef.doc(id).delete();
+  }
+
+
+ void addDevice()async{
+    print("i am running");
+    emit(AppSecLoaded());
+    try {
+      await appSecFirebase.addDevice();
+      bool access= appSecFirebase.access;
+emit(AppSecAccess(access));
+    } on Exception catch (e) {
+      // TODO
+emit(AppSecNotAccess(e.toString())) ;   }
   }
 }

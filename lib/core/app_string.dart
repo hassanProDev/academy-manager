@@ -123,4 +123,9 @@ class AppString{
   static const String youDidThisTask="You Did This Task";
   static const String forgetPassword="Forget Password";
   static const String sendEmail="Send Email";
+  static const String generateExcel="Generate Excel";
+  static const String deviceId="deviceId";
+  static const String access="access";
+  static const String client="client";
+
 }

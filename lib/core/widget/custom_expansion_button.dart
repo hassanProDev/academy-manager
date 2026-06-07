@@ -2,7 +2,6 @@ import 'package:academy_manager/core/color_manager.dart';
 import 'package:academy_manager/core/widget/globale_text.dart';
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
-
 class CustomExpansionButton extends StatelessWidget {
   Color? textColor;
   Color? color;

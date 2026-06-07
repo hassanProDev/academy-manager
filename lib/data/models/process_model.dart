@@ -55,12 +55,12 @@ List<ProcessModel> processData = [
       BlocProvider.of<AppCubit>(context).fetchRoute(context, AppString.update.toLowerCase());
     },
   ),
-  // ProcessModel(
-  //   title: AppString.updateStudent,
-  //   description: "",
-  //   icon: Icons.update,
-  //   onTap: (context) {
-  //     BlocProvider.of<AppCubit>(context).updateStudentQR(context);
-  //   },
-  // ),
+  ProcessModel(
+    title: AppString.delete,
+    description: "",
+    icon: Icons.delete,
+    onTap: (context) {
+      BlocProvider.of<AppCubit>(context).fetchRoute(context, AppString.delete.toLowerCase());
+    },
+  ),
 ];

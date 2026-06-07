@@ -27,10 +27,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -44,40 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCslTxyWv4wEGgInrvXwbYvop3EwB_xMfc',
-    appId: '1:956399545512:web:ed4a040ca9286c14fbe69d',
-    messagingSenderId: '956399545512',
-    projectId: 'academy-16478',
-    authDomain: 'academy-16478.firebaseapp.com',
-    storageBucket: 'academy-16478.appspot.com',
-    measurementId: 'G-HDG82DM309',
+    apiKey: 'AIzaSyBYwFIAX1VVCfPO0UzJ8TNd0Wfsn5NrnwM',
+    appId: '1:1048574153124:web:d48818ed6f48c08edc7131',
+    messagingSenderId: '1048574153124',
+    projectId: 'academy-manager-1d856',
+    authDomain: 'academy-manager-1d856.firebaseapp.com',
+    storageBucket: 'academy-manager-1d856.firebasestorage.app',
+    measurementId: 'G-2Z2DJ0CL69',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBldH0A3VQDqBtgt-rzT31NcHHLIH-xc5M',
-    appId: '1:956399545512:android:d55dc15dac0d9efefbe69d',
-    messagingSenderId: '956399545512',
-    projectId: 'academy-16478',
-    storageBucket: 'academy-16478.appspot.com',
+    apiKey: 'AIzaSyB7SQWE9oO4q-w-ShFf6IfOTOb2UtUUF0s',
+    appId: '1:1048574153124:android:7453078256bc0f17dc7131',
+    messagingSenderId: '1048574153124',
+    projectId: 'academy-manager-1d856',
+    storageBucket: 'academy-manager-1d856.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBGNjaaq501qqU_G8FfCAOQf0PPFd7dy4I',
-    appId: '1:956399545512:ios:a0774f9c0b8e85f3fbe69d',
-    messagingSenderId: '956399545512',
-    projectId: 'academy-16478',
-    storageBucket: 'academy-16478.appspot.com',
-    iosClientId: '956399545512-0sruig8g8pk63l3jh53r5pt6dlhbvsh1.apps.googleusercontent.com',
+    apiKey: 'AIzaSyAFSS6SUv7a2Z_dc3eJeM6jPORWtzUWmBY',
+    appId: '1:1048574153124:ios:5cca446ced3abd41dc7131',
+    messagingSenderId: '1048574153124',
+    projectId: 'academy-manager-1d856',
+    storageBucket: 'academy-manager-1d856.firebasestorage.app',
     iosBundleId: 'com.example.academyManager',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBGNjaaq501qqU_G8FfCAOQf0PPFd7dy4I',
-    appId: '1:956399545512:ios:a0774f9c0b8e85f3fbe69d',
-    messagingSenderId: '956399545512',
-    projectId: 'academy-16478',
-    storageBucket: 'academy-16478.appspot.com',
-    iosClientId: '956399545512-0sruig8g8pk63l3jh53r5pt6dlhbvsh1.apps.googleusercontent.com',
+    apiKey: 'AIzaSyAFSS6SUv7a2Z_dc3eJeM6jPORWtzUWmBY',
+    appId: '1:1048574153124:ios:5cca446ced3abd41dc7131',
+    messagingSenderId: '1048574153124',
+    projectId: 'academy-manager-1d856',
+    storageBucket: 'academy-manager-1d856.firebasestorage.app',
     iosBundleId: 'com.example.academyManager',
   );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyBYwFIAX1VVCfPO0UzJ8TNd0Wfsn5NrnwM',
+    appId: '1:1048574153124:web:1d429e865394c1b9dc7131',
+    messagingSenderId: '1048574153124',
+    projectId: 'academy-manager-1d856',
+    authDomain: 'academy-manager-1d856.firebaseapp.com',
+    storageBucket: 'academy-manager-1d856.firebasestorage.app',
+    measurementId: 'G-XPK245H6F0',
+  );
+
 }

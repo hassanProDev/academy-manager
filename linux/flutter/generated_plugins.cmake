@@ -4,6 +4,8 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   file_selector_linux
+  no_screenshot
+  restart_app
   url_launcher_linux
 )
 

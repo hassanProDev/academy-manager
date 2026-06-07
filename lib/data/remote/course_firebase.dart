@@ -19,7 +19,7 @@ class CourseFirebase {
   TextEditingController sessions = TextEditingController();
   TextEditingController price = TextEditingController();
 
-  courseData(bool paid) {
+  CourseModel courseData(bool paid) {
     price.text = paid ? price.text : "0";
     return CourseModel(
         name: courseName.text,
@@ -31,7 +31,7 @@ class CourseFirebase {
         price: double.parse(price.text));
   }
 
-  updateCourseData(CourseModel courseModel) {
+  CourseModel updateCourseData(CourseModel courseModel) {
     courseModel.name =
         courseName.text != "" ? courseName.text : courseModel.name;
     courseModel.registrationDate = DateTime.now();

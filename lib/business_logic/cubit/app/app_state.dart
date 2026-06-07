@@ -147,3 +147,11 @@ class InstructorAttendanceQrFailure extends AppState {
 
   InstructorAttendanceQrFailure(this.message);
 }
+class AppSecLoaded extends AppState{}
+class AppSecAccess extends AppState {
+bool access;
+AppSecAccess(this.access);
+}class AppSecNotAccess extends AppState {
+String error;
+AppSecNotAccess(this.error);
+}

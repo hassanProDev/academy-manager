@@ -1,4 +1,6 @@
 import 'package:academy_manager/core/named_routes.dart';
+import 'package:academy_manager/core/size_manager.dart';
+import 'package:academy_manager/core/widget/globale_text.dart';
 import 'package:academy_manager/presentation/admin/course/add_course_page.dart';
 import 'package:academy_manager/presentation/admin/course/update_course_page.dart';
 import 'package:academy_manager/presentation/admin/group/add_group_page.dart';
@@ -21,6 +23,9 @@ import 'package:academy_manager/presentation/registration/forget_passwod.dart';
 import 'package:academy_manager/presentation/registration/login.dart';
 import 'package:academy_manager/presentation/registration/sign_up.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'business_logic/cubit/app/app_cubit.dart';
 
 class RouteManager {
   static Route<dynamic> onGenerate(RouteSettings settings) {
@@ -69,11 +74,45 @@ class RouteManager {
         return materialPageRoute(child: TaskPage());
 
       default:
-        return materialPageRoute(child: Container());
+        return materialPageRoute(child: DefaultPage());
     }
   }
 }
 
 materialPageRoute({required Widget child}) {
-  return MaterialPageRoute(builder: (context) => child);
+  return MaterialPageRoute(
+    builder: (context) =>child
+  );
+}
+
+class DefaultPage extends StatelessWidget {
+  const DefaultPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<AppCubit, AppState>(
+      listener: (BuildContext context, state) {
+        // final appCubit=BlocProvider.of<AppCubit>(context);
+        //
+        // if(state is AppSecAccess){
+        //   Navigator.pushReplacementNamed(context, route);
+        // }
+        // if(state is AppSecNotAccess){
+        //   Navigator.pushReplacementNamed(context, route);
+        // }
+      },
+      child: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: GlobalText(
+              text:
+                  "Welcome to Academy Manager PLease Send the Whatsapp Message for the founder",
+              fontSize: SizeManager.size18,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

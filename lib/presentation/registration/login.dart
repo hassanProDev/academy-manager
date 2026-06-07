@@ -1,3 +1,4 @@
+import 'package:academy_manager/business_logic/cubit/app/app_cubit.dart';
 import 'package:academy_manager/business_logic/cubit/auth/auth_cubit.dart';
 import 'package:academy_manager/core/app_string.dart';
 import 'package:academy_manager/core/color_manager.dart';

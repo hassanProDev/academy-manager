@@ -1,9 +1,11 @@
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 TimeOfDay parseTimeOfDay(String timeString) {
   List<String> parts = timeString.split(':');
@@ -48,10 +50,30 @@ shareCard(ScreenshotController previewContainer) async {
   });
 }
 
-getPath() async {
+Future<String> getPath() async {
   return (await getTemporaryDirectory()).path;
 }
 
-getImgFile(String tempPath) {
+File getImgFile(String tempPath) {
   return File('$tempPath/image.jpg');
+}
+String androidId = "";
+
+Future<void> getDeviceId() async {
+  if (Platform.isAndroid) {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    androidId = androidInfo.id;
+    // print(androidId);
+  }
+}
+Future<void> sendWhatsAppMessage() async {
+  final phone = '201114898895'; // 👈 Egypt format (without +)
+
+  final Uri url = Uri.parse("https://wa.me/$phone?text=Please confirm my device $androidId");
+
+    await launchUrl(url);
+  // } else {
+  //   throw "Could not launch WhatsApp";
+  // }
 }
